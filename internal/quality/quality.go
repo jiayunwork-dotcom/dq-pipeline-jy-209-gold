@@ -68,7 +68,7 @@ func Evaluate(t *parse.Table, rules []Rule) (Report, error) {
 					continue
 				}
 				n, err := strconv.ParseFloat(v, 64)
-				if err != nil || n < rule.Min || n >= rule.Max {
+				if err != nil || n < rule.Min || n > rule.Max {
 					viol = append(viol, Violation{ri, rule.Column, rowi, "out of range"})
 				}
 			}
